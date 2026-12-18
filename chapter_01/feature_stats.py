@@ -5,7 +5,7 @@ f = [0.3408,3.0150,4.3465,2.1271,2.7561,
      2.3944,2.0085,1.7821,1.5362,2.3190]
 f = np.array(f)
 
-print
+print()
 print("mean  = %0.4f" % f.mean())
 print("std   = %0.4f" % f.std())
 print("SE    = %0.4f" % (f.std()/np.sqrt(f.shape[0])))

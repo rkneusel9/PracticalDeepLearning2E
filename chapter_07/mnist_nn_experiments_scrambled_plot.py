@@ -4,16 +4,16 @@ from scipy.stats import ttest_ind
 
 def smooth(x,window_len=11,window='hanning'):
     if x.ndim != 1:
-        raise ValueError, "smooth only accepts 1 dimension arrays."
+        raise ValueError("smooth only accepts 1 dimension arrays.")
 
     if x.size < window_len:
-        raise ValueError, "Input vector needs to be bigger than window size."
+        raise ValueError("Input vector needs to be bigger than window size.")
 
     if window_len<3:
         return x
 
     if not window in ['flat', 'hanning', 'hamming', 'bartlett', 'blackman']:
-        raise ValueError, "Window is on of 'flat', 'hanning', 'hamming', 'bartlett', 'blackman'"
+        raise ValueError("Window is on of 'flat', 'hanning', 'hamming', 'bartlett', 'blackman'")
 
     s=np.r_[x[window_len-1:0:-1],x,x[-2:-window_len-1:-1]]
     if window == 'flat': #moving average
@@ -49,7 +49,7 @@ def main():
     d9 = np.load("mnist_nn_experiments_scrambled_run9/val_error_scrambled.npy")
     d = np.array([d0,d1,d2,d3,d4,d5,d6,d7,d8,d9])
     
-    print ttest_ind(c[:,-1],d[:,-1])
+    print(ttest_ind(c[:,-1],d[:,-1]))
 
     plt.plot(smooth(c.mean(axis=0),53,"flat"), color="k", linewidth=1, linestyle="-")
     plt.plot(smooth(d.mean(axis=0),53,"flat"), color="r", linewidth=1, linestyle="-")

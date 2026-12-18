@@ -37,7 +37,7 @@ def run(x_train, y_train, x_test, y_test, clf, max_iter):
         train_loss.append(tl)
         train_err.append(terr)
         val_err.append(verr)
-        print "    %4d: val_err = %0.5f" % (i, val_err[-1])
+        print("    %4d: val_err = %0.5f" % (i, val_err[-1]))
 
     wavg = 0.0
     n = 0
@@ -70,29 +70,29 @@ def main():
     xstrain = xstrain[:6000]
     epochs = 6000 
 
-    print "Unscrambled"
+    print("Unscrambled")
     nn = MLPClassifier(solver="sgd", verbose=False, tol=0,
            nesterovs_momentum=False, early_stopping=False, learning_rate_init=0.01,
            momentum=0.9, hidden_layer_sizes=(100,50), activation="relu",
            alpha=0.2, learning_rate="constant", batch_size=64, max_iter=1)
     train_loss, train_err, val_err, wavg = run(x_train, y_train, x_test, y_test, nn, epochs)
-    print "    final: train error: %0.5f, val error: %0.5f, mean weight value = %0.8f"  % \
-        (train_err[-1], val_err[-1], wavg)
-    print
+    print("    final: train error: %0.5f, val error: %0.5f, mean weight value = %0.8f"  % \
+        (train_err[-1], val_err[-1], wavg))
+    print()
     np.save(outdir + ("/train_error.npy"), train_err)
     np.save(outdir + ("/train_loss.npy"), train_loss)
     np.save(outdir + ("/val_error.npy"), val_err)
     np.save(outdir + ("/mean_weight.npy"), np.array(wavg))
 
-    print "Scrambled"
+    print("Scrambled")
     nn = MLPClassifier(solver="sgd", verbose=False, tol=0,
            nesterovs_momentum=False, early_stopping=False, learning_rate_init=0.01,
            momentum=0.9, hidden_layer_sizes=(100,50), activation="relu",
            alpha=0.2, learning_rate="constant", batch_size=64, max_iter=1)
     train_loss, train_err, val_err, wavg = run(xstrain, y_train, xstest, y_test, nn, epochs)
-    print "    final: train error: %0.5f, val error: %0.5f, mean weight value = %0.8f"  % \
-        (train_err[-1], val_err[-1], wavg)
-    print
+    print("    final: train error: %0.5f, val error: %0.5f, mean weight value = %0.8f"  % \
+        (train_err[-1], val_err[-1], wavg))
+    print()
     np.save(outdir + ("/train_error_scrambled.npy"), train_err)
     np.save(outdir + ("/train_loss_scrambled.npy"), train_loss)
     np.save(outdir + ("/val_error_scrambled.npy"), val_err)
